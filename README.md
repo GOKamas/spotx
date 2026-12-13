@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SpotX
 
-## Getting Started
+Underground community radio (AzuraCast / AzuraHosting) + chat, quiz, games και WTF facts.
+Next.js 16 · React 19 · Sanity (Studio στο `/studio`) · Pusher (chat).
 
-First, run the development server:
+## Ξεκίνημα
 
 ```bash
+npm install
+cp .env.example .env.local   # συμπλήρωσε τα κλειδιά
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Δομή
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/app/(site)/` — όλες οι σελίδες του site (αρχική, quiz, games)
+- `src/app/studio/` — Sanity Studio (χωρίς header/footer/player)
+- `src/components/radio/` — ο player: ζει στο layout, οπότε **η μουσική δεν σταματά όταν αλλάζεις σελίδα**
+  - `radioConfig.ts` — URL του stream και του now-playing API
+- `src/components/hero/` — hero με το κασετόφωνο
+  - `heroConfig.ts` — θέσεις ηχείων/κασέτας σε pixels της εικόνας. **Αν αλλάξεις εικόνα hero, άλλαξε εδώ τα νούμερα.**
+- `src/components/chat/` — chat σε στυλ Messenger (Pusher + presence channel για το "ποιος είναι online")
+- `src/components/games/gamesList.ts` — λίστα παιχνιδιών (πρόσθεσε εδώ κάθε νέο παιχνίδι)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Εικόνες (public/)
 
-## Learn More
+- `desktophero.webp` — 1200×720 (ή ίδια αναλογία 5:3)
+- `mobilehero.webp` — 1080×1920 (9:16)
+- `xlogo.webp` — λογότυπο με διάφανο φόντο
 
-To learn more about Next.js, take a look at the following resources:
+## Sanity
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Τύποι: `funFact` (WTF), `quiz`, `wordleWord`, `memoryGame`. Τα πεδία είναι ίδια με πριν, οπότε όλο το υπάρχον περιεχόμενο εμφανίζεται κανονικά.
+Το schema του `blog` αφαιρέθηκε· τα παλιά άρθρα μένουν στο dataset αλλά δεν εμφανίζονται πουθενά.

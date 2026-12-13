@@ -1,52 +1,33 @@
-import { MetadataRoute } from 'next';
-import { client } from '@/sanity/lib/client';
+import type { MetadataRoute } from 'next';
+import { safeFetch } from '@/sanity/lib/client';
+import { GAMES } from '@/components/games/gamesList';
+
+const BASE = 'https://spotx.me';
+
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // Quiz slugs
-  const quizzes = await client.fetch(
-    `*[_type == "quiz" && defined(slug.current)]{ "slug": slug.current, _updatedAt }`
+  const quizzes = await safeFetch<{ slug: string; _updatedAt: string }[]>(
+    `*[_type == "quiz" && defined(slug.current)]{ "slug": slug.current, _updatedAt }`,
+    {},
+    [],
   );
 
-  const quizUrls: MetadataRoute.Sitemap = quizzes.map((q: any) => ({
-    url: `https://spotx.me/quizzes/${q.slug}`,
-    lastModified: new Date(q._updatedAt),
-    changeFrequency: 'monthly',
-    priority: 0.7,
-  }));
-
-  // Blog post slugs
-  const posts = await client.fetch(
-    `*[_type == "blog" && defined(slug.current)]{ "slug": slug.current, _updatedAt }`
-  );
-
-  const blogUrls: MetadataRoute.Sitemap = posts.map((p: any) => ({
-    url: `https://spotx.me/blog/${p.slug}`,
-    lastModified: new Date(p._updatedAt),
-    changeFrequency: 'monthly',
-    priority: 0.6,
-  }));
-
-  // Στατικές σελίδες
-  const staticUrls: MetadataRoute.Sitemap = [
-    {
-      url: 'https://spotx.me',
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 1.0,
-    },
-    {
-      url: 'https://spotx.me/quizzes',
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://spotx.me/blog',
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
+  return [
+    { url: BASE, lastModified: new Date(), changeFrequency: 'daily', priority: 1 },
+    { url: `${BASE}/quizzes`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${BASE}/games`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/app`, changeFrequency: 'yearly', priority: 0.5 },
+    ...GAMES.map((g) => ({
+      url: `${BASE}/games/${g.slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
+    ...quizzes.map((q) => ({
+      url: `${BASE}/quizzes/${q.slug}`,
+      lastModified: new Date(q._updatedAt),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
   ];
-
-  return [...staticUrls, ...quizUrls, ...blogUrls];
 }

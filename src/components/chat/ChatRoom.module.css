@@ -1,0 +1,267 @@
+.head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--black);
+  color: var(--white);
+  padding: 10px 8px 10px 14px;
+  flex: 0 0 auto;
+}
+
+.headInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  color: var(--yellow);
+}
+
+.online {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #bbb;
+}
+
+.greenDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2ee06b;
+}
+
+.avatars {
+  display: flex;
+  gap: 1px;
+  font-size: 13px;
+  overflow: hidden;
+}
+
+.headBtn {
+  background: none;
+  border: 0;
+  color: var(--white);
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.headBtn:hover {
+  color: var(--yellow);
+}
+
+/* ---- Login ---- */
+.login {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 18px;
+  overflow-y: auto;
+}
+
+.loginTitle {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 26px;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.loginSub {
+  margin: -6px 0 4px;
+  font-size: 14px;
+  color: #555;
+}
+
+.nick {
+  border: 3px solid var(--black);
+  padding: 12px;
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+}
+
+.nick:focus {
+  border-color: var(--red);
+}
+
+.avatarGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.avatarBtn {
+  aspect-ratio: 1;
+  font-size: 22px;
+  background: #f1f1f1;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.avatarOn {
+  background: var(--yellow);
+  border-color: var(--black);
+}
+
+.enter {
+  margin-top: 6px;
+  background: var(--red);
+  color: var(--white);
+  border: 0;
+  padding: 14px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 17px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+.enter:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---- Feed ---- */
+.feed {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f4f1ea;
+}
+
+.empty {
+  margin: auto;
+  color: #888;
+  font-size: 14px;
+}
+
+.system {
+  align-self: center;
+  margin: 0;
+  font-size: 11px;
+  color: #777;
+  background: #e6e2d8;
+  padding: 3px 10px;
+  border-radius: 10px;
+}
+
+.msg {
+  display: flex;
+  gap: 8px;
+  max-width: 85%;
+}
+
+.mine {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.msgAvatar {
+  font-size: 22px;
+  line-height: 1;
+  margin-top: 16px;
+}
+
+.msgBody {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mine .msgBody {
+  align-items: flex-end;
+}
+
+.msgNick {
+  font-size: 11px;
+  color: #777;
+  margin-bottom: 2px;
+}
+
+.bubble {
+  margin: 0;
+  background: var(--white);
+  border: 2px solid var(--black);
+  padding: 7px 11px;
+  font-size: 14px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  border-radius: 14px 14px 14px 3px;
+}
+
+.mine .bubble {
+  background: var(--yellow);
+  border-radius: 14px 14px 3px 14px;
+}
+
+.error {
+  margin: 0;
+  padding: 6px 12px;
+  font-size: 12px;
+  background: #ffe1e1;
+  color: #a00;
+}
+
+.emoji {
+  border-top: 2px solid var(--black);
+}
+
+/* ---- Compose ---- */
+.compose {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border-top: 3px solid var(--black);
+  background: var(--white);
+  flex: 0 0 auto;
+}
+
+.emojiBtn {
+  background: none;
+  border: 0;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  font-size: 16px; /* 16px = χωρίς zoom στο iPhone */
+  font-family: inherit;
+  padding: 8px 4px;
+}
+
+.send {
+  background: var(--black);
+  color: var(--yellow);
+  border: 0;
+  padding: 10px 12px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+.send:disabled {
+  opacity: 0.35;
+  cursor: default;
+}

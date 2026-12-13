@@ -1,0 +1,85 @@
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--black);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  padding: 80px 28px calc(28px + env(safe-area-inset-bottom));
+  clip-path: circle(0% at calc(100% - 38px) 36px);
+  transition: clip-path 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+  visibility: hidden;
+}
+
+.open {
+  clip-path: circle(150% at calc(100% - 38px) 36px);
+  visibility: visible;
+}
+
+.close {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  background: none;
+  border: 0;
+  color: var(--white);
+  padding: 6px;
+  cursor: pointer;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.links a,
+.links button {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(44px, 14vw, 64px);
+  line-height: 1.05;
+  color: var(--white);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.links a:hover,
+.links button:hover,
+.links a:focus-visible,
+.links button:focus-visible {
+  color: var(--yellow);
+  outline: none;
+}
+
+.app {
+  margin-top: auto;
+  padding-bottom: 18px;
+}
+
+.info {
+  display: flex;
+  gap: 32px;
+  border-top: 2px solid #222;
+  padding-top: 18px;
+}
+
+.info p {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  color: #aaa;
+  text-transform: capitalize;
+}
+
+.info strong {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--yellow);
+}

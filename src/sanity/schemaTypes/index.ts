@@ -3,7 +3,7 @@ import { type SchemaTypeDefinition } from 'sanity'
 // 1. Fun Fact Schema
 const funFact: SchemaTypeDefinition = {
   name: 'funFact',
-  title: 'Fun Fact',
+  title: 'WTF / Fun Fact',
   type: 'document',
   fields: [
     { 
@@ -178,119 +178,7 @@ const quiz: SchemaTypeDefinition = {
   }
 }
 
-// 3. Blog Schema
-const blog: SchemaTypeDefinition = {
-  name: 'blog',
-  title: 'Άρθρα (Blog)',
-  type: 'document',
-  fields: [
-    {
-      name: 'title',
-      type: 'string',
-      title: 'Τίτλος Άρθρου',
-      validation: (Rule) => Rule.required(),
-    },
-    {
-      name: 'slug',
-      type: 'slug',
-      title: 'Slug',
-      options: { source: 'title' },
-      validation: (Rule) => Rule.required(),
-    },
-    {
-      name: 'featuredImage',
-      type: 'image',
-      title: 'Κεντρική Εικόνα (Featured Image)',
-      options: { hotspot: true },
-      validation: (Rule) => Rule.required(),
-    },
-    {
-      name: 'excerpt',
-      type: 'text',
-      title: 'Πρόταση Προεπισκόπησης (Excerpt)',
-      description: 'Το κείμενο/πρόταση που θα φαίνεται στην αρχική σελίδα ή στη λίστα των άρθρων.',
-      rows: 3,
-      validation: (Rule) => Rule.max(200).warning('Καλό είναι να μην ξεπερνάει τους 200 χαρακτήρες.'),
-    },
-    {
-      name: 'content',
-      type: 'array',
-      title: 'Κείμενο Άρθρου (Rich Text Editor)',
-      description: 'Γράψε το άρθρο σου. Μπορείς να βάλεις κείμενο, ενδιάμεσες φωτογραφίες ή embeds.',
-      of: [
-        { 
-          type: 'block',
-          styles: [
-            { title: 'Normal', value: 'normal' },
-            { title: 'H1', value: 'h1' },
-            { title: 'H2', value: 'h2' },
-            { title: 'H3', value: 'h3' },
-            { title: 'Quote', value: 'blockquote' },
-          ]
-        },
-        {
-          type: 'image',
-          title: 'Εικόνα ενδιάμεσα στο κείμενο',
-          options: { hotspot: true },
-          fields: [
-            {
-              name: 'alt',
-              type: 'string',
-              title: 'Alternative Text (Για SEO)',
-            }
-          ]
-        },
-        {
-          type: 'object',
-          name: 'embedUrl',
-          title: 'Social Media Embed (YouTube, TikTok, Instagram)',
-          fields: [
-            {
-              name: 'url',
-              type: 'url',
-              title: 'URL Συνδέσμου',
-              description: 'Επικόλλησε το πλήρες link από το YouTube, TikTok ή Instagram.'
-            },
-            {
-              name: 'platform',
-              type: 'string',
-              title: 'Πλατφόρμα',
-              options: {
-                list: [
-                  { title: 'YouTube', value: 'youtube' },
-                  { title: 'TikTok', value: 'tiktok' },
-                  { title: 'Instagram', value: 'instagram' },
-                ],
-                layout: 'radio'
-              }
-            }
-          ],
-          preview: {
-            select: {
-              url: 'url',
-              platform: 'platform'
-            },
-            prepare({ url, platform }) {
-              return {
-                title: `${platform ? platform.toUpperCase() : 'Embed'} Video/Post`,
-                subtitle: url || 'Δεν έχει προστεθεί link'
-              }
-            }
-          }
-        }
-      ]
-    }
-  ],
-  preview: {
-    select: {
-      title: 'title',
-      media: 'featuredImage',
-      subtitle: 'excerpt'
-    }
-  }
-}
-
-// 4. Wordle Word Schema
+// 3. Wordle Word Schema
 const wordleWord: SchemaTypeDefinition = {
   name: 'wordleWord',
   title: 'Wordle - Λέξεις',
@@ -313,7 +201,7 @@ const wordleWord: SchemaTypeDefinition = {
   }
 }
 
-// 5. Memory Game Schema (Singleton)
+// 4. Memory Game Schema (Singleton)
 const memoryGame: SchemaTypeDefinition = {
   name: 'memoryGame',
   title: 'Memory Game - Κάρτες',
@@ -337,5 +225,5 @@ const memoryGame: SchemaTypeDefinition = {
 
 // Εξαγωγή όλων των schemas μαζί
 export const schema: { types: SchemaTypeDefinition[] } = {
-  types: [funFact, quiz, blog, wordleWord, memoryGame],
+  types: [funFact, quiz, wordleWord, memoryGame],
 }

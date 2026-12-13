@@ -1,0 +1,78 @@
+.banner {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 80;
+  max-width: 420px;
+  background: var(--white);
+  color: var(--black);
+  border: 3px solid var(--black);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.3);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: up 0.35s ease-out;
+}
+
+@keyframes up {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+}
+
+.banner p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--red);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.accept,
+.decline {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  padding: 9px 22px;
+  border: 3px solid var(--black);
+  cursor: pointer;
+}
+
+.accept {
+  background: var(--black);
+  color: var(--yellow);
+}
+
+.decline {
+  background: var(--white);
+  color: var(--black);
+}
+
+@media (max-width: 767px) {
+  .banner {
+    left: 12px;
+    right: 84px; /* χώρος για τη φούσκα του chat */
+    bottom: 12px;
+    max-width: none;
+    padding: 12px 14px;
+  }
+  .banner p {
+    font-size: 13px;
+  }
+}

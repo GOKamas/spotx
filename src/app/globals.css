@@ -1,28 +1,103 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 :root {
-  --background: #f9cd01;
-  --foreground: #1a1a1a;
-  --spotx-red: #b00808;
+  /* ίδιο κόκκινο με το φόντο της φωτογραφίας του hero */
+  --red: #d50e11;
+  --red-dark: #a8090c;
+  --red-hot: #ff2a2a;
+  --yellow: #ffd400;
+  --black: #0b0b0b;
+  --white: #ffffff;
+
+  --font-display: 'Roboto Condensed Variable', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --bar-h: 64px;
+
+  /* χρώματα Wordle */
+  --w-correct: #1fa84a;
+  --w-present: #ffd400;
+  --w-absent: #3a3a3a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-}
-
-/* Το animation για το μωβ φωτάκι που λέγαμε */
-@keyframes flicker {
-  0%, 100% { opacity: 0.4; shadow: 0 0 10px #a855f7; }
-  50% { opacity: 1; shadow: 0 0 25px #d946ef; }
-}
-
-.flicker-purple {
-  animation: flicker 1.5s infinite ease-in-out;
-}
-html, body {
-  max-width: 100vw;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--red);
+  color: var(--white);
+  font-family: var(--font-body);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+/* Βασικό layout για τις εσωτερικές σελίδες (κάτω από το header) */
+.page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(150px, 14vw, 200px) 20px 80px;
+}
+
+.pageTitle {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(56px, 11vw, 120px);
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.pageKicker {
+  display: inline-block;
+  margin: 14px 0 36px;
+  background: var(--black);
+  color: var(--yellow);
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  font-size: 14px;
+  padding: 6px 12px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --bar-h: 60px;
+  }
+  .page {
+    padding-top: 110px;
+  }
 }
