@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 export const SITE_NAME = 'SPOTX';
+// Η κανονική διεύθυνση του site (χωρίς www — το www ανακατευθύνει εδώ από το Vercel) — από εδώ τη διαβάζουν όλα τα υπόλοιπα
 export const SITE_URL = 'https://spotx.me';
 
 /**

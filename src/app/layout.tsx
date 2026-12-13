@@ -3,9 +3,10 @@ import type { Metadata, Viewport } from 'next';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/roboto-condensed';
 import './globals.css';
+import { SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://spotx.me'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'SPOTX | Underground Community Radio',
     template: '%s | SPOTX',

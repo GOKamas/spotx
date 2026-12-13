@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next';
 import { safeFetch } from '@/sanity/lib/client';
 import { GAMES } from '@/components/games/gamesList';
+import { SITE_URL } from '@/lib/seo';
 
-const BASE = 'https://spotx.me';
+const BASE = SITE_URL;
 
 export const revalidate = 3600;
 
