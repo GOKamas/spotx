@@ -1,0 +1,303 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+/* ---- Επίπεδα ---- */
+.levels {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.level {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: var(--white);
+  color: var(--black);
+  border: 3px solid var(--black);
+  padding: 8px 16px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 17px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--black);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.level small {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0;
+  opacity: 0.7;
+}
+
+.level:hover {
+  transform: translate(-1px, -1px);
+}
+
+.levelOn {
+  background: var(--black);
+  color: var(--yellow);
+  box-shadow: 4px 4px 0 var(--yellow);
+}
+
+/* ---- Η "μηχανή" ---- */
+.machine {
+  max-width: 100%;
+  background: var(--black);
+  padding: 12px;
+  box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.3);
+}
+
+.panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.lcd {
+  position: relative;
+  display: inline-block;
+  background: #120404;
+  padding: 3px 8px;
+  border: 2px solid #2a2a2a;
+  font-family: 'Courier New', ui-monospace, monospace;
+  font-weight: 900;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.lcdGhost {
+  color: rgba(255, 38, 38, 0.12);
+}
+
+.lcdValue {
+  position: absolute;
+  left: 8px;
+  top: 3px;
+  color: #ff2626;
+  text-shadow: 0 0 8px rgba(255, 38, 38, 0.7);
+}
+
+.face {
+  width: 46px;
+  height: 46px;
+  font-size: 26px;
+  line-height: 1;
+  background: var(--yellow);
+  border: 0;
+  cursor: pointer;
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.25), inset 3px 3px 0 rgba(255, 255, 255, 0.6);
+}
+
+.face:active {
+  box-shadow: inset 3px 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* ---- Ταμπλό ---- */
+.scroller {
+  max-width: calc(100vw - 64px);
+  max-height: 75dvh;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.board {
+  --cell: 34px;
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+.board[data-size='m'] {
+  --cell: 30px;
+}
+
+.board[data-size='l'] {
+  --cell: 26px;
+}
+
+.cell {
+  width: var(--cell);
+  height: var(--cell);
+  padding: 0;
+  border: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: calc(var(--cell) * 0.6);
+  line-height: 1;
+  cursor: pointer;
+  /* κλειστό κελί: κίτρινο "κουμπί" με ανάγλυφο */
+  background: var(--yellow);
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.22), inset 3px 3px 0 rgba(255, 255, 255, 0.55);
+  transition: background 0.08s;
+}
+
+.cell:hover:not(:disabled):not(.open) {
+  background: #ffe55c;
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.open {
+  background: #f1ece2;
+  box-shadow: none;
+  cursor: default;
+}
+
+.boom {
+  background: var(--red-hot);
+  animation: boom 0.4s ease-out;
+}
+
+@keyframes boom {
+  0% {
+    transform: scale(1.6);
+  }
+}
+
+.wrong {
+  background: #ffb3b3;
+}
+
+.ended .cell:not(.open) {
+  filter: saturate(0.6);
+}
+
+/* Κλασικά χρώματα αριθμών */
+.n1 { color: #1e5bff; }
+.n2 { color: #13912f; }
+.n3 { color: #e0161a; }
+.n4 { color: #1b2a8a; }
+.n5 { color: #8a1010; }
+.n6 { color: #0e8a8a; }
+.n7 { color: #111; }
+.n8 { color: #777; }
+
+/* ---- Διακόπτης σκάψε / σημαία ---- */
+.modeBar {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.mode {
+  flex: 1;
+  background: #222;
+  color: #aaa;
+  border: 0;
+  padding: 10px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+.modeOn {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+/* ---- Αποτέλεσμα ---- */
+.result {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.resultTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(24px, 4vw, 32px);
+}
+
+.record {
+  margin: 0;
+  background: var(--black);
+  color: var(--yellow);
+  font-family: var(--font-display);
+  font-weight: 900;
+  padding: 4px 12px;
+}
+
+.again {
+  background: var(--black);
+  color: var(--yellow);
+  border: 0;
+  padding: 13px 26px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.3);
+}
+
+.hint {
+  max-width: 560px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  opacity: 0.9;
+}
+
+/* οδηγίες ανάλογα με τη συσκευή */
+.hintMob {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .hintDesk {
+    display: none;
+  }
+  .hintMob {
+    display: block;
+  }
+}
+
+/* ---- Κινητό: τα κελιά χωράνε στο πλάτος ---- */
+@media (max-width: 700px) {
+  .machine {
+    padding: 8px;
+  }
+  .scroller {
+    max-width: calc(100vw - 40px);
+  }
+  .board {
+    gap: 1px;
+  }
+  .board[data-size='s'] {
+    --cell: min(36px, calc((100vw - 66px) / 9));
+  }
+  .board[data-size='m'],
+  .board[data-size='l'] {
+    --cell: max(18px, calc((100vw - 72px) / 16));
+  }
+  .lcd {
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,184 @@
+.page {
+  max-width: 1150px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(48px, 8vw, 96px);
+  line-height: 0.88;
+  margin: 0 0 24px;
+}
+
+.title span {
+  display: block;
+  color: var(--yellow);
+  -webkit-text-stroke: 0.035em var(--black);
+  paint-order: stroke fill;
+}
+
+.bullets {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.note {
+  margin: 18px 0 0;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* ---- Mockup κινητού ---- */
+.phone {
+  position: relative;
+  justify-self: center;
+  width: min(300px, 80vw);
+  aspect-ratio: 9 / 18.5;
+  background: var(--black);
+  border-radius: 42px;
+  padding: 14px;
+  box-shadow: 16px 16px 0 rgba(0, 0, 0, 0.3), inset 0 0 0 3px #333;
+  transform: rotate(4deg);
+}
+
+.notch {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 90px;
+  height: 22px;
+  transform: translateX(-50%);
+  background: var(--black);
+  border-radius: 12px;
+  z-index: 2;
+}
+
+.screen {
+  height: 100%;
+  border-radius: 30px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #3a1260, #12062a 60%, #050208);
+  padding: 64px 18px 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px 14px;
+}
+
+.fake {
+  aspect-ratio: 1;
+  border-radius: 22%;
+  opacity: 0.55;
+}
+
+.ours {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  animation: wiggle 2.4s ease-in-out infinite;
+}
+
+.ours img {
+  width: 100%;
+  height: auto;
+  border-radius: 22%;
+  box-shadow: 0 0 0 3px var(--yellow), 0 0 24px rgba(255, 212, 0, 0.6);
+}
+
+.ours small {
+  font-size: 11px;
+  color: var(--white);
+  font-weight: 600;
+}
+
+@keyframes wiggle {
+  0%, 70%, 100% { transform: rotate(0); }
+  75% { transform: rotate(-8deg); }
+  80% { transform: rotate(8deg); }
+  85% { transform: rotate(-5deg); }
+  90% { transform: rotate(3deg); }
+}
+
+/* ---- Οδηγίες ---- */
+.howTitle {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(36px, 5vw, 56px);
+  margin: 70px 0 20px;
+}
+
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.platform {
+  background: var(--white);
+  color: var(--black);
+  border: 3px solid var(--black);
+  box-shadow: 7px 7px 0 var(--black);
+  padding: 18px 20px 20px;
+}
+
+.mine {
+  background: var(--yellow);
+}
+
+.platform h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge {
+  background: var(--black);
+  color: var(--yellow);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  padding: 3px 8px;
+}
+
+.platform ol {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .phone {
+    width: min(240px, 70vw);
+  }
+  .platforms {
+    grid-template-columns: 1fr;
+  }
+}

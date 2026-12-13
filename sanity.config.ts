@@ -7,6 +7,7 @@
 import {visionTool} from '@sanity/vision'
 import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
+import {media} from 'sanity-plugin-media'
 
 // Go to https://www.sanity.io/docs/api-versioning to learn how API versioning works
 import {apiVersion, dataset, projectId} from '@/sanity/env'
@@ -21,6 +22,9 @@ export default defineConfig({
   schema,
   plugins: [
     structureTool({structure}),
+    // Καρτέλα "Media": όλες οι εικόνες σε ένα σημείο, με αναζήτηση, ετικέτες και φίλτρα.
+    // Εμφανίζεται και ως "Media" όταν διαλέγεις εικόνα μέσα σε quiz / fact / memory κ.λπ.
+    media(),
     // Vision is for querying with GROQ from inside the Studio
     // https://www.sanity.io/docs/the-vision-plugin
     visionTool({defaultApiVersion: apiVersion}),

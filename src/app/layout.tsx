@@ -1,31 +1,33 @@
-import { Metadata } from 'next';
-import { Montserrat, Inter } from 'next/font/google';
-import ClientLayout from './ClientLayout';
-import "./globals.css";
-
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['400', '700', '900'],
-  variable: '--font-montserrat',
-});
-
-const inter = Inter({
-  subsets: ['latin', 'greek'],
-  weight: ['400', '700'],
-  display: 'swap',
-  variable: '--font-inter',
-});
+import type { Metadata, Viewport } from 'next';
+// Fonts self-hosted (χωρίς κλήσεις στο Google — καλύτερο για GDPR και ταχύτητα)
+import '@fontsource-variable/inter';
+import '@fontsource-variable/roboto-condensed';
+import './globals.css';
+import { SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://spotx.me'),
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'SPOTX | Underground Community Radio',
+    template: '%s | SPOTX',
+  },
+  description:
+    'Underground community radio: άκου live, μπες στο chat, παίξε quiz και games και διάβασε απίστευτα WTF facts.',
+  applicationName: 'SPOTX',
+  openGraph: { siteName: 'SPOTX', locale: 'el_GR', type: 'website' },
+  twitter: { card: 'summary_large_image' },
+  // Όταν το προσθέτεις στην οθόνη Αφετηρίας του iPhone
+  appleWebApp: { capable: true, title: 'SpotX', statusBarStyle: 'black' },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#d50e11',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="el" className={`${montserrat.variable} ${inter.variable}`}>
-      <body className={montserrat.className} style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', margin: 0, backgroundColor: '#0d0d0d' }}>
-        <ClientLayout>{children}</ClientLayout>
-      </body>
+    <html lang="el">
+      <body>{children}</body>
     </html>
   );
 }

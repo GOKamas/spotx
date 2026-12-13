@@ -1,57 +1,63 @@
 import { NextResponse } from 'next/server';
-import Pusher from 'pusher';
+import { clientIp, getPusher } from '@/lib/pusherServer';
+import {
+  MAX_MESSAGE,
+  MESSAGES_CHANNEL,
+  cleanAvatar,
+  cleanNickname,
+  type ChatMessage,
+} from '@/components/chat/chatConfig';
 
-const pusher = new Pusher({
-  appId: process.env.PUSHER_APP_ID!,
-  key: process.env.NEXT_PUBLIC_PUSHER_KEY!,
-  secret: process.env.PUSHER_SECRET!,
-  cluster: process.env.NEXT_PUBLIC_PUSHER_CLUSTER!,
-  useTLS: true,
-});
+// ---- Απλό rate limit: έως 5 μηνύματα / 10'' ανά IP ----
+// (ζει στη μνήμη του κάθε serverless instance — αρκεί για να κόψει το spam)
+const WINDOW_MS = 10_000;
+const MAX_PER_WINDOW = 5;
+const hits = new Map<string, number[]>();
+
+function rateLimited(ip: string) {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear(); // μην μεγαλώνει για πάντα
+  return recent.length > MAX_PER_WINDOW;
+}
 
 export async function POST(req: Request) {
+  const pusher = getPusher();
+  if (!pusher) return NextResponse.json({ error: 'chat_not_configured' }, { status: 503 });
+
+  let body: Record<string, unknown>;
   try {
-    const body = await req.json();
-    
-    // 1. ΕΛΕΓΧΟΣ ΓΙΑ JOIN EVENT (Είσοδος Χρήστη)
-    if (body.type === 'join') {
-      const { nickname, avatar } = body;
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: 'bad_json' }, { status: 400 });
+  }
 
-      if (!nickname) {
-        return NextResponse.json({ error: 'Missing nickname' }, { status: 400 });
-      }
+  // Παλιό "join" event — πλέον το κάνει το presence channel, απλά το αγνοούμε
+  if (body.type === 'join') return NextResponse.json({ success: true });
 
-      // Στέλνουμε το event 'user-joined' στο Pusher
-      await pusher.trigger('spotx-stream', 'user-joined', {
-        nickname,
-        avatar,
-      });
+  const nickname = cleanNickname(body.nickname ?? body.username);
+  const text = typeof body.text === 'string' ? body.text.replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim() : '';
 
-      return NextResponse.json({ success: true });
-    }
+  if (!nickname || !text) return NextResponse.json({ error: 'missing_fields' }, { status: 400 });
+  if (text.length > MAX_MESSAGE) return NextResponse.json({ error: 'too_long' }, { status: 400 });
+  if (rateLimited(clientIp(req.headers))) return NextResponse.json({ error: 'slow_down' }, { status: 429 });
 
-    // 2. ΕΛΕΓΧΟΣ ΓΙΑ ΚΑΝΟΝΙΚΟ ΜΗΝΥΜΑ
-    // Δεχόμαστε και το 'username' (παλιό payload) και το 'nickname' (νέο payload) για σιγουριά
-    const text = body.text;
-    const nickname = body.username || body.nickname;
-    const avatar = body.avatar;
+  const message: ChatMessage = {
+    id: crypto.randomUUID(),
+    uid: typeof body.uid === 'string' ? body.uid.slice(0, 64) : undefined,
+    nickname,
+    avatar: cleanAvatar(body.avatar),
+    text,
+    ts: Date.now(),
+  };
 
-    if (!text || !nickname) {
-      return NextResponse.json({ error: 'Missing fields' }, { status: 400 });
-    }
-
-    // Στέλνουμε το event 'new-message' στο Pusher
-    await pusher.trigger('spotx-stream', 'new-message', {
-      text,
-      nickname, // Το στέλνουμε ως nickname για να διαβάζεται σωστά από το νέο ChatCard interface
-      avatar,
-      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-    });
-
+  try {
+    await pusher.trigger(MESSAGES_CHANNEL, 'new-message', message);
     return NextResponse.json({ success: true });
-
   } catch (error) {
-    console.error('Pusher Trigger Error:', error);
-    return NextResponse.json({ error: 'Server error' }, { status: 500 });
+    console.error('Pusher trigger error:', error);
+    return NextResponse.json({ error: 'server_error' }, { status: 500 });
   }
 }

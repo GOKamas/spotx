@@ -35,7 +35,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'no_active_game' }, { status: 400 });
   }
 
-  const body = await req.json();
+  let body: { giveUp?: boolean; guess?: unknown };
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: 'bad_json' }, { status: 400 });
+  }
 
   if (body.giveUp) {
     const res = NextResponse.json({ word: target });
@@ -49,7 +54,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'invalid_guess' }, { status: 400 });
   }
 
-  const normalizedGuess = guess.toUpperCase();
+  const normalizedGuess = guess
+    .toUpperCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+  if (!/^[Α-Ω]+$/.test(normalizedGuess)) {
+    return NextResponse.json({ error: 'invalid_guess' }, { status: 400 });
+  }
   const result = evaluateGuess(normalizedGuess, target);
   const won = normalizedGuess === target;
 

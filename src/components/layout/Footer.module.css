@@ -1,0 +1,151 @@
+.footer {
+  background: var(--black);
+  color: var(--white);
+  border-top: 6px solid var(--yellow);
+}
+
+.inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 56px 24px 36px;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
+  gap: 36px;
+}
+
+/* Το λογότυπο είναι φτιαγμένο για κόκκινο φόντο, οπότε του δίνουμε το δικό του "αυτοκόλλητο" */
+.logoTile {
+  display: inline-block;
+  line-height: 0;
+  background: var(--red);
+  padding: 14px 22px 12px;
+  transform: rotate(-2deg);
+  box-shadow: 6px 6px 0 var(--yellow);
+  transition: transform 0.2s;
+}
+
+.logoTile:hover {
+  transform: rotate(0deg);
+}
+
+.logo {
+  height: 78px;
+  width: auto;
+}
+
+.tagline {
+  margin: 22px 0 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.2em;
+  color: var(--white);
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.col h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: var(--yellow);
+}
+
+.col a {
+  color: #ddd;
+  font-size: 15px;
+  width: fit-content;
+}
+
+.col a:hover {
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.appText {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #bbb;
+  max-width: 260px;
+}
+
+.socials {
+  display: flex;
+  gap: 10px;
+}
+
+.socials .social {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: var(--yellow);
+  color: var(--black) !important;
+  transition: transform 0.12s, background 0.15s;
+}
+
+.socials .social:hover {
+  background: var(--white);
+  transform: translate(-2px, -2px);
+  text-decoration: none !important;
+}
+
+.bottom {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 18px 24px 26px;
+  border-top: 1px solid #222;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+  color: #888;
+}
+
+.legal {
+  display: flex;
+  gap: 18px;
+}
+
+.legal button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #888;
+  font: inherit;
+  cursor: pointer;
+}
+
+.legal button:hover {
+  color: var(--white);
+}
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr 1fr;
+  }
+  .brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 500px) {
+  .bottom {
+    padding-right: 84px; /* χώρος για τη φούσκα του chat */
+  }
+  .inner {
+    grid-template-columns: 1fr;
+    padding-top: 44px;
+    gap: 28px;
+  }
+}

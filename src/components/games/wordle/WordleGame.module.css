@@ -1,0 +1,205 @@
+.gameWrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.loadingText {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.board {
+  display: grid;
+  gap: 7px;
+  padding: 14px;
+  background: var(--black);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.3);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+
+.cell {
+  width: clamp(50px, 14vw, 62px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 2px solid #3d3d3d;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(26px, 7vw, 32px);
+  color: var(--white);
+  background: #161616;
+  user-select: none;
+}
+
+.filled {
+  border-color: #8a8a8a;
+  animation: pop 0.12s ease-out;
+}
+
+@keyframes pop {
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.correct,
+.present,
+.absent {
+  border-color: transparent;
+  animation: flip 0.45s ease-out both;
+}
+
+.row .correct:nth-child(2), .row .present:nth-child(2), .row .absent:nth-child(2) { animation-delay: 0.1s; }
+.row .correct:nth-child(3), .row .present:nth-child(3), .row .absent:nth-child(3) { animation-delay: 0.2s; }
+.row .correct:nth-child(4), .row .present:nth-child(4), .row .absent:nth-child(4) { animation-delay: 0.3s; }
+.row .correct:nth-child(5), .row .present:nth-child(5), .row .absent:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes flip {
+  0% {
+    transform: rotateX(0);
+  }
+  50% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0);
+  }
+}
+
+.correct {
+  background: var(--w-correct);
+}
+
+.present {
+  background: var(--w-present);
+  color: var(--black);
+}
+
+.absent {
+  background: var(--w-absent);
+}
+
+.toast {
+  position: absolute;
+  top: 40px;
+  z-index: 5;
+  background: var(--white);
+  color: var(--black);
+  border: 3px solid var(--black);
+  padding: 10px 16px;
+  font-weight: 700;
+}
+
+.endScreen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.endTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 28px;
+  text-align: center;
+}
+
+.playAgainBtn {
+  background: var(--black);
+  color: var(--yellow);
+  border: 0;
+  padding: 13px 26px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* ---- Πληκτρολόγιο ---- */
+.keyboard {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.keyboardRow {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.key {
+  flex: 1;
+  max-width: 50px;
+  height: 54px;
+  border: 0;
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  cursor: pointer;
+  border-bottom: 3px solid rgba(0, 0, 0, 0.35);
+  touch-action: manipulation;
+}
+
+.key:active {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+}
+
+.keyWide {
+  flex: 1.6;
+  max-width: 80px;
+  font-size: 13px;
+  background: var(--black);
+  color: var(--yellow);
+}
+
+/* Πλήκτρα που έχουν ήδη χρησιμοποιηθεί: κρατάνε το χρώμα τους
+   (πρέπει να είναι ΜΕΤΑ το .key, αλλιώς το λευκό φόντο του .key τα "σβήνει") */
+.keyboard .key.correct,
+.keyboard .key.present,
+.keyboard .key.absent {
+  animation: none;
+}
+
+.keyboard .key.correct {
+  background: var(--w-correct);
+  color: var(--white);
+  border-bottom-color: rgba(0, 0, 0, 0.35);
+}
+
+.keyboard .key.present {
+  background: var(--w-present);
+  color: var(--black);
+}
+
+.keyboard .key.absent {
+  background: var(--w-absent);
+  color: rgba(255, 255, 255, 0.55);
+}
+
+@media (max-width: 420px) {
+  .keyboardRow {
+    gap: 3px;
+  }
+  .key {
+    height: 50px;
+    font-size: 16px;
+  }
+}

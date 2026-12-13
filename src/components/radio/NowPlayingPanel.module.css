@@ -1,0 +1,135 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.panel {
+  position: fixed;
+  z-index: 71;
+  /* ακριβώς κάτω από τα κουμπιά του header */
+  top: calc(clamp(18px, 2.6vw, 40px) + clamp(70px, 8.2vw, 118px) - 6px);
+  left: max(clamp(20px, 9vw, 150px), calc((100vw - 1600px) / 2 + 150px));
+  width: min(380px, calc(100vw - 32px));
+  max-height: calc(100dvh - 120px - var(--bar-offset, 0px));
+  overflow-y: auto;
+  background: var(--black);
+  color: var(--white);
+  border: 3px solid var(--yellow);
+  box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.35);
+  padding: 18px;
+  animation: drop 0.22s ease-out;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.kicker {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--yellow);
+}
+
+.close {
+  background: none;
+  border: 0;
+  color: var(--white);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.close:hover {
+  color: var(--yellow);
+}
+
+.current {
+  display: flex;
+  gap: 14px;
+}
+
+.fallbackArt {
+  object-fit: contain !important;
+  background: var(--yellow) !important;
+  padding: 10%;
+}
+
+.bigArt {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  flex: 0 0 120px;
+  background: #222;
+}
+
+.meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.songTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1.1;
+  margin: 0 0 4px;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.artist {
+  margin: 0;
+  color: #ccc;
+  font-size: 14px;
+}
+
+.playBtn {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--yellow);
+  color: var(--black);
+  border: 0;
+  padding: 8px 14px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+/* Στο κινητό γίνεται bottom sheet */
+@media (max-width: 767px) {
+  .panel {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 80dvh;
+    border-width: 3px 0 0;
+    box-shadow: none;
+    padding-bottom: calc(18px + env(safe-area-inset-bottom));
+    animation: sheet 0.25s ease-out;
+  }
+  @keyframes sheet {
+    from {
+      transform: translateY(100%);
+    }
+  }
+}

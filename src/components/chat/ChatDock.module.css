@@ -1,0 +1,129 @@
+.dock {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+  transition: bottom 0.3s;
+}
+
+.dock > * {
+  pointer-events: auto;
+}
+
+/* όταν φαίνεται η μπάρα του player, ανεβαίνουμε από πάνω της */
+.aboveBar {
+  bottom: calc(var(--bar-h) + 16px);
+}
+
+.launcher {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--yellow);
+  border: 3px solid var(--yellow);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s;
+  animation: pop 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+
+.launcher:hover {
+  transform: scale(1.07);
+}
+
+.launcher:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 3px;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+.badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 11px;
+  background: var(--red-hot);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--black);
+}
+
+/* ---- Το παράθυρο ---- */
+.window {
+  width: 360px;
+  height: min(540px, calc(100dvh - 140px));
+  background: var(--white);
+  color: var(--black);
+  border: 3px solid var(--black);
+  box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.3);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.windowOpen {
+  display: flex;
+  animation: rise 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+.loading {
+  padding: 30px;
+  text-align: center;
+  opacity: 0.6;
+}
+
+@media (max-width: 767px) {
+  .hideOnMobile {
+    display: none;
+  }
+  .dock {
+    right: 14px;
+    bottom: 14px;
+  }
+  .aboveBar {
+    bottom: calc(var(--bar-h) + 12px);
+  }
+  .launcher {
+    width: 54px;
+    height: 54px;
+  }
+  /* στο κινητό το παράθυρο γίνεται bottom sheet σε όλο το πλάτος */
+  .window {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 82dvh;
+    border-width: 3px 0 0;
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.35);
+  }
+}

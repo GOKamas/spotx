@@ -1,0 +1,95 @@
+.wrap {
+  max-width: 640px;
+}
+
+.back {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+  border-bottom: 3px solid var(--black);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(40px, 11.5vw, 100px);
+  line-height: 0.85;
+  margin: 0 0 6px;
+}
+
+.help {
+  margin: 18px 0 26px;
+  background: var(--black);
+  border: 3px solid var(--black);
+}
+
+.help summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--yellow);
+}
+
+.help p,
+.help ul {
+  margin: 0;
+  padding: 0 14px 12px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.help ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 16px;
+}
+
+.help li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.swatch {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  color: var(--white);
+}
+
+.correct {
+  background: var(--w-correct);
+}
+.present {
+  background: var(--w-present);
+  color: var(--black);
+}
+.absent {
+  background: var(--w-absent);
+}
+
+.empty {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Για παιχνίδια με μεγάλο ταμπλό (π.χ. Ναρκαλιευτής "δύσκολο") */
+.wide {
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.wide > :last-child {
+  align-self: stretch;
+}

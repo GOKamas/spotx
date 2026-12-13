@@ -1,0 +1,483 @@
+/* =========================================================
+   HERO — κασετόφωνο με ring light και ηχεία που πάλλονται
+   ========================================================= */
+
+.hero {
+  position: relative;
+  background: var(--red);
+  overflow: hidden;
+}
+
+/* Η "σκηνή" έχει ακριβώς τις αναλογίες της εικόνας,
+   ώστε τα εφέ (σε %) να κάθονται πάντα πάνω στα ηχεία. */
+.stage {
+  position: relative;
+  max-width: 1600px;
+  margin: 0 auto;
+  aspect-ratio: 1200 / 720;
+  container-type: inline-size;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+}
+
+/* Κοινή τοποθέτηση για όλα τα στοιχεία πάνω στην εικόνα */
+.cone,
+.ring,
+.reel,
+.viz,
+.boombox {
+  position: absolute;
+  left: var(--x-d);
+  top: var(--y-d);
+  width: var(--w-d);
+  height: var(--h-d);
+}
+
+.fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ---------- Κασετόφωνο = κουμπί ---------- */
+.boombox {
+  z-index: 1;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 1.2cqw;
+}
+
+.boombox:focus-visible {
+  outline: 4px solid var(--yellow);
+  outline-offset: 6px;
+}
+
+/* ---------- RING LIGHT (στο γκρι στεφάνι) ---------- */
+@property --spin {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.ring {
+  border-radius: 50%;
+  /* Χρώματα του ring light: μωβ neon / black light. Άλλαξε εδώ για άλλο χρώμα. */
+  --led: #f0c8ff; /* η "καυτή" καρδιά της λυχνίας */
+  --neon: #b23cff; /* το κύριο μωβ */
+  --glow: 157, 38, 255; /* η λάμψη γύρω-γύρω (RGB) */
+}
+
+/* τα LED */
+.ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, var(--led) 0 5deg, rgba(var(--glow), 0.35) 5deg 7.5deg);
+  /* κρατάμε μόνο τη λωρίδα του στεφανιού (από την άκρη της μεμβράνης ως την άκρη) */
+  mask: radial-gradient(closest-side, transparent 85%, #000 87.5%, #000 96%, transparent 98.5%);
+  opacity: 0.3;
+  filter: drop-shadow(0 0 0.25cqw var(--neon));
+  transition: opacity 0.4s;
+}
+
+/* η λάμψη γύρω-γύρω */
+.ring::after {
+  content: '';
+  position: absolute;
+  inset: -22%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    transparent 56%,
+    rgba(var(--glow), 0.9) 65%,
+    rgba(var(--glow), 0.35) 74%,
+    transparent 88%
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+/* idle: σβηστά LED που "ανασαίνουν" για να σε καλέσουν να πατήσεις */
+[data-status='idle'] .ring::before,
+[data-status='error'] .ring::before {
+  animation: breathe 2.6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* hover πάνω στο κασετόφωνο: ανάβει λίγο */
+.boombox:hover + .fx .ring::before {
+  opacity: 0.85;
+  animation: none;
+}
+.boombox:hover + .fx .ring::after {
+  opacity: 0.35;
+}
+
+/* loading: κομήτης που γυρίζει γύρω από το στεφάνι */
+[data-status='loading'] .ring::before {
+  opacity: 1;
+  background: conic-gradient(
+    from var(--spin),
+    transparent 0deg,
+    rgba(var(--glow), 0.15) 200deg,
+    var(--led) 340deg,
+    var(--neon) 360deg
+  );
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    --spin: 360deg;
+  }
+}
+
+/* playing: το μωβ στεφάνι μένει ΣΤΑΘΕΡΑ αναμμένο — πάλλονται μόνο τα ηχεία */
+[data-status='playing'] .ring::before {
+  opacity: 1;
+  animation: none;
+  filter: brightness(1.15) drop-shadow(0 0 0.35cqw var(--neon));
+}
+[data-status='playing'] .ring::after {
+  opacity: 0.9;
+  animation: none;
+}
+
+/* ---------- Στο ρυθμό της ΠΡΑΓΜΑΤΙΚΗΣ μουσικής (desktop) ----------
+   Ο visualizer "ακούει" τα μπάσα και γράφει το --kick (0..1) στο section.
+   Τότε τα ηχεία κουνιούνται με το τραγούδι (το στεφάνι μένει σταθερό). */
+[data-status='playing'][data-reactive] .cone {
+  animation: none;
+  transform: scale(calc(0.99 + var(--kick, 0) * 0.11));
+}
+
+[data-status='playing'][data-reactive] .cone::after {
+  animation: none;
+  opacity: calc(var(--kick, 0) * 1.1);
+}
+
+/* ---------- ΜΕΜΒΡΑΝΗ ΗΧΕΙΟΥ ---------- */
+.cone {
+  border-radius: 50%;
+  opacity: 0;
+}
+
+/* Η εικόνα φορτώνει ΜΟΝΟ όταν παίζει (δεν βαραίνει το πρώτο φόρτωμα) */
+[data-status='playing'] .cone {
+  opacity: 1;
+  background-image: url('/desktophero.webp');
+  background-size: var(--bs-d);
+  background-position: var(--bp-d);
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 1.2cqw rgba(0, 0, 0, 0.75);
+  animation: thump 1.92s infinite;
+}
+
+/* λάμψη στο κέντρο της μεμβράνης */
+.cone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(190, 110, 255, 0.28), transparent 55%);
+  opacity: 0;
+}
+
+[data-status='playing'] .cone::after {
+  animation: capFlash 1.92s infinite;
+}
+
+@keyframes thump {
+  0% { transform: scale(1.09); }
+  8% { transform: scale(0.985); }
+  18% { transform: scale(1); }
+  25% { transform: scale(1.04); }
+  33% { transform: scale(0.99); }
+  43% { transform: scale(1); }
+  50% { transform: scale(1.095); }
+  58% { transform: scale(0.985); }
+  68% { transform: scale(1); }
+  75% { transform: scale(1.035); }
+  83% { transform: scale(0.99); }
+  93%, 100% { transform: scale(1); }
+}
+
+@keyframes capFlash {
+  0%, 50% { opacity: 1; }
+  12%, 62% { opacity: 0; }
+  25%, 75% { opacity: 0.5; }
+  37%, 87% { opacity: 0; }
+}
+
+/* ---------- VISUALIZER (στο παράθυρο πάνω από τα ηχεία) ---------- */
+.viz {
+  display: block;
+  background: linear-gradient(#050805, #0b120b);
+  box-shadow: inset 0 0 0.6cqw rgba(0, 0, 0, 0.9), inset 0 0.15cqw 0 rgba(255, 255, 255, 0.06);
+  border-radius: 0.15cqw;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+[data-status='playing'] .viz,
+[data-status='loading'] .viz {
+  opacity: 1;
+}
+
+/* ---------- ΚΑΣΕΤΑ: οι καρούλες γυρίζουν ---------- */
+.reel {
+  border-radius: 50%;
+  opacity: 0;
+  background: repeating-conic-gradient(rgba(255, 255, 255, 0.85) 0 16deg, transparent 16deg 60deg);
+  mask: radial-gradient(closest-side, transparent 38%, #000 42%, #000 92%, transparent 100%);
+  transition: opacity 0.3s;
+}
+
+[data-status='playing'] .reel {
+  opacity: 0.9;
+  animation: reel 1.4s linear infinite;
+}
+
+@keyframes reel {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* ---------- CALL TO ACTION ---------- */
+.cta {
+  position: absolute;
+  z-index: 3;
+  left: 5%;
+  top: 29%;
+  width: 24%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1cqw;
+  color: var(--white);
+}
+
+.onAir {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  background: var(--black);
+  color: var(--yellow);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(11px, 0.95cqw, 15px);
+  letter-spacing: 0.16em;
+  padding: 0.5em 0.9em;
+}
+
+.dot {
+  width: 0.65em;
+  height: 0.65em;
+  border-radius: 50%;
+  background: var(--red-hot);
+  animation: livedot 1.4s infinite;
+}
+
+@keyframes livedot {
+  0% { box-shadow: 0 0 0 0 rgba(255, 60, 60, 0.8); }
+  70%, 100% { box-shadow: 0 0 0 0.6em rgba(255, 60, 60, 0); }
+}
+
+.playBtn {
+  display: inline-flex;
+  align-items: stretch;
+  background: var(--black);
+  color: var(--white);
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: 0.5cqw 0.5cqw 0 rgba(0, 0, 0, 0.28);
+  transition: transform 0.12s, box-shadow 0.12s, background 0.2s, color 0.2s;
+}
+
+.playBtn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: calc(0.5cqw + 2px) calc(0.5cqw + 2px) 0 rgba(0, 0, 0, 0.28);
+}
+
+.playBtn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 0.2cqw 0.2cqw 0 rgba(0, 0, 0, 0.28);
+}
+
+.playBtn:focus-visible {
+  outline: 4px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.playIcon {
+  display: grid;
+  place-items: center;
+  width: clamp(52px, 4.6cqw, 74px);
+  background: var(--yellow);
+  color: var(--black);
+}
+
+.playLabel {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(22px, 2.3cqw, 38px);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  padding: 0.5em 0.65em 0.45em;
+}
+
+[data-status='playing'] .playBtn,
+[data-status='loading'] .playBtn {
+  background: var(--yellow);
+  color: var(--black);
+}
+[data-status='playing'] .playIcon,
+[data-status='loading'] .playIcon {
+  background: var(--black);
+  color: var(--yellow);
+}
+
+/* ---------- Ημέρα / ημερομηνία / καιρός ---------- */
+.info {
+  margin-top: 0.8cqw;
+  min-height: 5.6cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15cqw;
+  color: var(--white);
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.infoDay {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(22px, 2.2cqw, 36px);
+  line-height: 1;
+  text-transform: uppercase; /* με lang="el" ο browser βγάζει τους τόνους */
+}
+
+.infoDate {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(15px, 1.35cqw, 21px);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.infoSep {
+  margin: 0 0.4em;
+  opacity: 0.6;
+}
+
+.infoWeather {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  margin-top: 0.2cqw;
+  font-size: clamp(14px, 1.2cqw, 18px);
+}
+
+.infoWeather img {
+  width: 2.2em;
+  height: 2.2em;
+  margin: -0.4em -0.15em -0.4em -0.4em;
+}
+
+.infoWeather strong {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.25em;
+}
+
+/* =============== ΚΙΝΗΤΟ =============== */
+@media (max-width: 767px) {
+  .stage {
+    aspect-ratio: 1080 / 1920;
+  }
+
+  .cone,
+  .ring,
+  .reel,
+  .viz,
+  .boombox {
+    left: var(--x-m);
+    top: var(--y-m);
+    width: var(--w-m);
+    height: var(--h-m);
+  }
+
+  [data-status='playing'] .cone {
+    background-image: url('/mobilehero.webp');
+    background-size: var(--bs-m);
+    background-position: var(--bp-m);
+    box-shadow: inset 0 0 2cqw rgba(0, 0, 0, 0.75);
+  }
+
+  .cta {
+    left: 50%;
+    top: 70%;
+    width: 88%;
+    transform: translateX(-50%);
+    align-items: center;
+    text-align: center;
+    gap: 3cqw;
+  }
+
+  .onAir {
+    font-size: 3cqw;
+  }
+
+  .playBtn {
+    box-shadow: 1.4cqw 1.4cqw 0 rgba(0, 0, 0, 0.28);
+  }
+
+  .playIcon {
+    width: 16cqw;
+  }
+
+  .playLabel {
+    font-size: 8cqw;
+  }
+
+  /* στο κινητό η ημερομηνία/καιρός υπάρχει στο μενού */
+  .info {
+    display: none;
+  }
+}
+
+/* Σεβόμαστε όσους έχουν κλείσει τα animations */
+@media (prefers-reduced-motion: reduce) {
+  .ring::before,
+  .ring::after,
+  .cone,
+  .cone::after,
+  .reel,
+  .dot {
+    animation: none !important;
+  }
+}

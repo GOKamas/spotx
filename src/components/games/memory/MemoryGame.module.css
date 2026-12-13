@@ -1,0 +1,120 @@
+.gameWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.statsBar {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.movesText {
+  background: var(--black);
+  color: var(--yellow);
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 6px 12px;
+}
+
+.grid {
+  width: 100%;
+  max-width: 520px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(6px, 2vw, 12px);
+}
+
+.cardSlot {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: 800px;
+  cursor: pointer;
+}
+
+.cardSlot:disabled {
+  cursor: default;
+}
+
+.cardInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+.cardFlipped {
+  transform: rotateY(180deg);
+}
+
+.cardBack,
+.cardFront {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border: 3px solid var(--black);
+  overflow: hidden;
+}
+
+.cardBack {
+  display: grid;
+  place-items: center;
+  background: var(--black);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+}
+
+.cardSlot:hover:not(:disabled) .cardBack {
+  background: #1d1d1d;
+}
+
+.cardBackLogo {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(30px, 8vw, 48px);
+  color: var(--yellow);
+}
+
+.cardFront {
+  transform: rotateY(180deg);
+  background: var(--white);
+}
+
+.cardImage {
+  object-fit: cover;
+}
+
+.endScreen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.endTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 26px;
+  text-align: center;
+}
+
+.playAgainBtn {
+  background: var(--black);
+  color: var(--yellow);
+  border: 0;
+  padding: 13px 26px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.3);
+}
